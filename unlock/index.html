@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DAMNZ · Star-to-Unlock (Zero-Auth)</title>
+<link rel="stylesheet" href="./gate.css">
+<script src="./gate.js" defer></script>
+</head>
+<body>
+  <main class="gate-shell" aria-labelledby="gate-title">
+    <div class="gate-header">
+      <span class="gate-kicker">STAR-TO-UNLOCK // ZERO-AUTH</span>
+      <span class="gate-pill" id="repo-badge">damnz-dev/writeups</span>
+    </div>
+
+    <h1 id="gate-title">Acceso al Archivo</h1>
+    <p class="gate-subtitle" id="case-subtitle">Cargando destino...</p>
+
+    <section class="gate-card" id="locked-panel">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-body">
+          <h2>Deja una estrella en GitHub (sin OAuth)</h2>
+          <p>No pedimos login ni permisos sobre tu cuenta. Solo abre el repositorio y presiona <strong>Star</strong>.</p>
+          <a class="btn-star" id="star-repo-link" href="https://github.com/damnz-dev/writeups" target="_blank" rel="noopener noreferrer">★ Star on GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-body">
+          <h2>Verifica con tu usuario de GitHub</h2>
+          <p>Consultamos únicamente la lista pública de estrellas de GitHub y guardamos el desbloqueo en este navegador.</p>
+          <form class="verify-form" id="verify-form" novalidate>
+            <label class="sr-only" for="gh-user">Usuario de GitHub</label>
+            <input id="gh-user" name="username" type="text" autocomplete="username" spellcheck="false" placeholder="tu-usuario-github" maxlength="39" required>
+            <button type="submit" class="btn-verify" id="verify-btn">Verify ★</button>
+          </form>
+        </div>
+      </div>
+
+      <p class="status-msg" id="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="gate-card unlocked-card" id="unlocked-panel" hidden>
+      <div class="unlocked-badge">★ ACCESS GRANTED · ZERO-AUTH</div>
+      <h2 id="unlocked-heading">Writeup desbloqueado</h2>
+      <p class="unlocked-meta" id="unlocked-meta"></p>
+      <div class="unlocked-actions">
+        <a class="btn-open" id="open-target-link" href="https://github.com/damnz-dev/writeups" rel="noopener noreferrer">Abrir en GitHub ↗</a>
+        <button type="button" class="btn-reset" id="reset-btn">Cambiar usuario / Re-verificar</button>
+      </div>
+    </section>
+
+    <footer class="gate-footer">
+      <a href="https://damnz-dev.github.io/" class="back-link">← Volver a damnz-dev.github.io</a>
+      <span class="mono-dim">NO LOGIN · NO OAUTH · PUBLIC API CHECK</span>
+    </footer>
+  </main>
+</body>
+</html>
