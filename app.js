@@ -78,11 +78,12 @@
   if (canvas) {
     const ctx = canvas.getContext('2d', { alpha: true });
     let w = 0, h = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     const stars = [];
     const links = [];
     let shooting = null;
     let nextShootAt = 0;
+    let lastStarDraw = 0;
 
     const DEPTH_FAR = isMobile ? 0.05 : 0.09;
     const DEPTH_MID = isMobile ? 0.11 : 0.20;
@@ -203,9 +204,10 @@
 
     let frame = 0;
     function draw(now) {
-      if (document.hidden && !prefersReduced) {
+      if (!prefersReduced) {
         requestAnimationFrame(draw);
-        return;
+        if (document.hidden || (now - lastStarDraw < 42)) return;
+        lastStarDraw = now;
       }
       frame++;
       ctx.clearRect(0, 0, w, h);
@@ -269,7 +271,6 @@
       if (!prefersReduced) {
         maybeStartShootingStar(now);
         drawShootingStar(now);
-        requestAnimationFrame(draw);
       }
     }
 
@@ -285,10 +286,11 @@
   if (matrixCanvas && !prefersReduced) {
     const mctx = matrixCanvas.getContext('2d', { alpha: true });
     let mw = 0, mh = 0;
-    const mdpr = Math.min(window.devicePixelRatio || 1, 2);
+    const mdpr = 1;
     const glyphs = '01<>[]{}=+*^?#/\\-_|';
     const fontSize = isMobile ? 13 : 14;
     let particles = [];
+    let lastGlyphDraw = 0;
 
     function initGlyphs() {
       mw = window.innerWidth;
@@ -320,17 +322,16 @@
     window.addEventListener('resize', initGlyphs, { passive: true });
 
     function drawGlyphs(now) {
-      if (document.hidden) {
-        requestAnimationFrame(drawGlyphs);
-        return;
-      }
+      requestAnimationFrame(drawGlyphs);
+      if (document.hidden || (now - lastGlyphDraw < 50)) return;
+      lastGlyphDraw = now;
       // Clean clear every frame — zero lit trails or vertical streaks
       mctx.clearRect(0, 0, mw, mh);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.y += p.vy;
-        p.phase += p.pulseSpeed;
+        p.y += p.vy * 2.5;
+        p.phase += p.pulseSpeed * 2.5;
 
         if (now > p.nextSwapAt) {
           p.char = glyphs[Math.floor(Math.random() * glyphs.length)];
@@ -347,7 +348,6 @@
           : `rgba(156, 144, 255, ${alpha.toFixed(3)})`;
         mctx.fillText(p.char, p.x, p.y);
       }
-      requestAnimationFrame(drawGlyphs);
     }
     requestAnimationFrame(drawGlyphs);
   }
