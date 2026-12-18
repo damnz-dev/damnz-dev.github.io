@@ -2,213 +2,373 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://www.hackthebox.com https://hackthebox.com https://hits.sh; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://www.hackthebox.com https://hackthebox.com https://hits.sh; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="DAMNZ · Operador Purple Team · Defensivo / Ofensivo">
-<title>DAMNZ · Operador Purple Team · Defensivo / Ofensivo</title>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0A0A0F">
+<title>DAMNZ — Offensive &amp; Purple Team Security | damnz-dev</title>
+<meta name="description" content="DAMNZ (damnz-dev) — Operador Purple Team (defensivo y ofensivo) y desarrollador de software enfocado en Active Directory, Linux, Web AppSec, DFIR (HTB Sherlocks) y agentes de IA. GitHub y perfil Hack The Box.">
+<meta name="author" content="DAMNZ">
+<link rel="canonical" href="https://damnz-dev.github.io/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Open Graph -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="DAMNZ">
+<meta property="og:title" content="DAMNZ — Offensive &amp; Purple Team Security (damnz-dev)">
+<meta property="og:description" content="DAMNZ (damnz-dev) — Operador Purple Team (defensivo y ofensivo), Active Directory, Linux, Web AppSec, DFIR (HTB Sherlocks) y seguridad en agentes de IA.">
+<meta property="og:url" content="https://damnz-dev.github.io/">
+<meta property="og:image" content="https://damnz-dev.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DAMNZ (damnz-dev) — Purple Team Operator &amp; Security Portfolio">
+<meta property="og:locale" content="es_CL">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DAMNZ — Offensive &amp; Purple Team Security (damnz-dev)">
+<meta name="twitter:description" content="DAMNZ (damnz-dev) — Operador Purple Team, Hack The Box Elite Hacker, DFIR y seguridad en agentes de IA.">
+<meta name="twitter:image" content="https://damnz-dev.github.io/og-image.png">
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "DAMNZ",
+  "alternateName": "damnz-dev",
+  "url": "https://damnz-dev.github.io/",
+  "image": "https://damnz-dev.github.io/og-image.png",
+  "sameAs": [
+    "https://github.com/damnz-dev",
+    "https://app.hackthebox.com/users/3419151"
+  ],
+  "jobTitle": "Purple Team Operator & Software Engineer",
+  "description": "Purple Team operator (defensive & offensive) and software engineer focused on systems security, digital forensics, AI agents, and low-level computing.",
+  "knowsAbout": [
+    "Active Directory Security",
+    "Linux Privilege Escalation",
+    "Web Application Security",
+    "Digital Forensics (DFIR)",
+    "AI Agent Security",
+    "Model Context Protocol (MCP)",
+    "Embedded Firmware",
+    "Software-Defined Radio (SDR)"
+  ]
+}
+</script>
+
 <style>
 :root {
-  --bg: #090d12;
-  --sheet: #0e131a;
-  --line: #1c2633;
-  --text: #d2ecf4;
-  --muted: #627d91;
-  --accent: #5eead4;
-  --htb-green: #9fef00;
-  --htb-ruby: #ff2a5f;
-  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", Menlo, monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #0A0A0F;
+  --surface: rgba(19, 19, 26, 0.84);
+  --surface-solid: #13131A;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.13);
+  --text: #E6E6EC;
+  --text-strong: #F5F5F8;
+  --muted: #848496;
+  --accent: #8B7FFF;
+  --accent-soft: rgba(139, 127, 255, 0.14);
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 }
+
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font: 14.5px/1.5 var(--sans);
+  font: 400 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
+  position: relative;
 }
-main {
-  max-width: 820px;
-  margin: 2rem auto;
-  padding: 2rem 2.25rem;
-  background: var(--sheet);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-header {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
-}
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1.25rem;
-}
-.header-left { flex: 1; min-width: 0; }
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-shrink: 0;
-}
-.header-badge img {
-  display: block;
-  height: 44px;
-  width: auto;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  background: #101721;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.header-badge a:hover img {
-  border-color: var(--htb-green);
-  box-shadow: 0 0 12px rgba(159, 239, 0, 0.2);
-}
-.header-badge a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-/* Selector de idioma puramente CSS */
+/* Language toggle (pure CSS) */
 #lang-toggle { display: none; }
-.lang-btn {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--muted);
-  background: #080c11;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 0.35rem 0.55rem;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.15s ease;
-}
-.lang-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.lang-btn .opt-es, .lang-btn .opt-en { padding: 0 0.15rem; }
-.lang-btn .active { color: var(--accent); }
-
-/* Control de visibilidad de idiomas */
 .en { display: none; }
 #lang-toggle:checked ~ main .es { display: none; }
 #lang-toggle:checked ~ main .en { display: block; }
 #lang-toggle:checked ~ main span.en { display: inline; }
 #lang-toggle:checked ~ main li.en { display: list-item; }
 #lang-toggle:checked ~ main .lang-btn .opt-es { color: var(--muted); }
-#lang-toggle:checked ~ main .lang-btn .opt-en { color: var(--accent); }
+#lang-toggle:checked ~ main .lang-btn .opt-en { color: var(--text-strong); }
+
+/* Subtle cat easter egg (single accent rim) */
+#cat-egg:checked ~ main .hero-card {
+  border-color: rgba(139, 127, 255, 0.34);
+}
+#cat-egg:checked ~ main .cat-sig {
+  opacity: 1;
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* ============================================================
+   HERO STAGE
+   ============================================================ */
+.hero-stage {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.hero-card {
+  padding: 2.25rem 2.4rem 2rem;
+  border-radius: 14px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease;
+}
+
+.hero-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
 
 .pre {
   margin: 0;
-  font: 0.8rem/1.4 var(--mono);
+  font: 500 0.82rem/1.4 var(--mono);
   color: var(--muted);
 }
-h1 {
-  margin: 0.15rem 0 0.25rem;
-  font: 600 1.85rem/1.2 var(--mono);
-  letter-spacing: -0.01em;
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  font: 500 0.76rem/1 var(--sans);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.42rem 0.62rem;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.lang-btn:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+.lang-btn .opt-es, .lang-btn .opt-en { padding: 0 0.15rem; }
+.lang-btn .active { color: var(--text-strong); }
+
+.header-badge img {
+  display: block;
+  height: 38px;
+  width: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  opacity: 0.9;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+.header-badge a:hover img {
+  opacity: 1;
+  border-color: var(--border-hover);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.header-left { flex: 1; min-width: 0; }
+
+h1 {
+  margin: 0 0 0.6rem;
+  font: 600 clamp(2rem, 4.5vw, 2.75rem)/1.12 var(--mono);
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+
 .tagline {
   margin: 0;
-  font: 0.92rem/1.4 var(--mono);
+  font: 400 0.98rem/1.55 var(--sans);
   color: var(--muted);
 }
-.tagline strong { color: var(--text); font-weight: 600; }
+.tagline strong {
+  color: var(--text-strong);
+  font-weight: 500;
+}
 .cursor {
   display: inline-block;
-  width: 0.6em;
-  height: 1.05em;
+  width: 0.48em;
+  height: 0.95em;
   margin-left: 0.3em;
-  vertical-align: -0.15em;
+  vertical-align: -0.12em;
+  border-radius: 1px;
   background: var(--accent);
+  opacity: 0.85;
 }
-.ps { color: var(--accent); }
 
-/* Banner / Tarjeta de Telemetría HTB */
+/* Quiet aligned plain-text metrics */
 .htb-banner {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.65rem;
-  margin-top: 1rem;
-  padding: 0.75rem 0.9rem;
-  background: #06090d;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-family: var(--mono);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
 }
 .htb-stat {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.2rem 0.4rem;
-  border-left: 2px solid var(--line);
+  gap: 0.2rem;
+  padding: 0 1rem;
+  border-left: 1px solid var(--border);
 }
-.htb-stat:first-child { border-left-color: var(--htb-green); }
-.htb-stat:nth-child(2) { border-left-color: var(--htb-ruby); }
-.htb-stat:nth-child(3) { border-left-color: var(--accent); }
-.htb-stat:nth-child(4) { border-left-color: var(--htb-green); }
-.htb-label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
+.htb-stat:first-child { padding-left: 0; border-left: 0; }
+.htb-stat:last-child { padding-right: 0; }
 .htb-value {
-  font-size: 0.95rem;
+  order: 1;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: var(--text);
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex-wrap: wrap;
 }
-.htb-value .green { color: var(--htb-green); }
-.htb-value .ruby { color: var(--htb-ruby); }
-.htb-value .cyan { color: var(--accent); }
-.htb-sub {
-  font-size: 0.72rem;
+.htb-value .green, .htb-value .ruby, .htb-value .cyan { color: var(--text-strong); }
+.htb-stat:first-child .htb-value > span:last-child {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+}
+.htb-label { order: 2; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+.htb-sub { order: 3; font-size: 0.74rem; color: #636375; }
+
+/* Minimal animated scroll cue */
+.scroll-cue {
+  margin: 2rem auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(19, 19, 26, 0.6);
   color: var(--muted);
+  text-decoration: none;
+  animation: gentleBob 2.4s ease-in-out infinite;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.scroll-cue:hover { color: var(--accent); border-color: rgba(139, 127, 255, 0.45); }
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
 }
 
+/* ============================================================
+   EDITORIAL SINGLE-COLUMN SECTIONS
+   ============================================================ */
+.cv-flow { display: flex; flex-direction: column; gap: 1.25rem; padding-top: 0.5rem; }
+
 section {
-  display: grid;
-  grid-template-columns: 11.5rem 1fr;
-  gap: 1.25rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 1.75rem 2rem;
+  border-radius: 12px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
 }
-section:last-of-type { border-bottom: 0; padding-bottom: 0; }
-h2 {
-  margin: 0;
-  font: 500 0.82rem/1.5 var(--mono);
-  color: var(--muted);
-  white-space: nowrap;
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
-section > div > :first-child { margin-top: 0; }
+[data-reveal].is-in { opacity: 1; transform: translateY(0); }
+
+h2 { margin: 0 0 1rem; font: 500 0.84rem/1.4 var(--mono); color: var(--muted); }
+.ps { color: var(--accent); }
+
+p { margin: 0 0 0.7rem; color: var(--text); }
 section > div > :last-child { margin-bottom: 0; }
-p { margin: 0 0 0.5rem; }
-ul { margin: 0; padding: 0; list-style: none; }
-li { margin: 0 0 0.42rem; padding-left: 1rem; position: relative; font-size: 0.91rem; line-height: 1.42; }
-li::before {
-  content: "-";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
+
+code {
   font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-strong);
 }
-li strong { font-weight: 600; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+li {
+  margin: 0 0 0.85rem;
+  padding-left: 1.1rem;
+  position: relative;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+li:last-child { margin-bottom: 0; }
+li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+li strong { font-weight: 500; color: var(--text-strong); }
+
 .contact { font-family: var(--mono); font-size: 0.88rem; }
-.contact li::before { content: ">"; }
+.contact li { margin-bottom: 0.45rem; }
+.contact li::before { content: ">"; color: var(--accent); }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(139, 127, 255, 0.35);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+a:hover { color: #B4ACFF; border-bottom-color: #B4ACFF; }
+.header-badge a, .scroll-cue, .htb-value a { border-bottom: 0; }
+.htb-value a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
 .visitor-footer {
-  margin-top: 1.15rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
+  padding: 1rem 1.4rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -216,24 +376,22 @@ li strong { font-weight: 600; }
   font: 400 0.78rem/1.4 var(--mono);
   color: var(--muted);
 }
-.visitor-footer img {
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-}
+.footer-right { display: inline-flex; align-items: center; gap: 0.65rem; }
+.visitor-footer img { display: block; border: 1px solid var(--border); border-radius: 4px; opacity: 0.88; }
 
-a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
+.cat-sig {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02) center / 18px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M6 21 C6 17 6.5 13 6.5 9 L10.8 12.6 C12.4 12 15.6 12 17.2 12.6 L21.5 9 C21.5 13 22 17 22 21 C22 23.5 18.8 24.5 14 24.5 C9.2 24.5 6 23.5 6 21 Z' fill='none' stroke='%23848496' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='11.2' cy='17.5' r='1.1' fill='%238B7FFF'/%3E%3Ccircle cx='16.8' cy='17.5' r='1.1' fill='%238B7FFF'/%3E%3C/svg%3E");
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
+.cat-sig:hover { opacity: 1; border-color: var(--accent); }
+
 .sr {
   position: absolute;
   width: 1px; height: 1px;
@@ -243,190 +401,494 @@ a:focus-visible {
   white-space: nowrap;
   border: 0;
 }
-@media (max-width: 640px) {
-  main { margin: 0; padding: 1.5rem 1.15rem; border: 0; border-radius: 0; }
-  .header-top { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .header-right { width: 100%; justify-content: space-between; }
-  .htb-banner { grid-template-columns: 1fr; gap: 0.6rem; }
-  .htb-stat { border-left-width: 2px; }
-  h1 { font-size: 1.5rem; }
-  section { grid-template-columns: 1fr; gap: 0.35rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue { animation: none; }
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1; transform: none; }
+  * { transition: none !important; }
 }
+
+@media (max-width: 680px) {
+  main { padding: 0 1rem 3rem; }
+  .hero-stage { min-height: auto; padding: 1.5rem 0 1.25rem; }
+  .hero-card { padding: 1.5rem 1.35rem; }
+  .hero-top-bar { flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .header-top { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+  .htb-banner { grid-template-columns: repeat(2, 1fr); gap: 1.1rem 1rem; }
+  .htb-stat { padding: 0; border-left: 0; }
+  section { padding: 1.35rem 1.25rem; }
+}
+@media (max-width: 420px) {
+  .htb-banner { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+
+/* ============================================================
+   COSMIC MAP — nebula, milky-way band, planet, starfield (behind everything, parallax on scroll)
+   ============================================================ */
+body { background: transparent; }
+main { position: relative; z-index: 3; }
+
+.cosmic-nebula {
+  position: fixed;
+  inset: -20% -10% -60% -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 42% at 20% 10%, rgba(139, 127, 255, 0.25), transparent 64%),
+    radial-gradient(ellipse 56% 38% at 86% 18%, rgba(91, 33, 182, 0.28), transparent 64%),
+    radial-gradient(ellipse 62% 40% at 14% 52%, rgba(56, 25, 120, 0.24), transparent 66%),
+    radial-gradient(ellipse 58% 38% at 82% 72%, rgba(139, 92, 246, 0.16), transparent 66%),
+    radial-gradient(ellipse 52% 36% at 48% 36%, rgba(139, 127, 255, 0.10), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+  will-change: transform;
+}
+
+.cosmic-band {
+  position: fixed;
+  inset: -45% -25% -65% -25%;
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(-21deg);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(139,127,255,0.05) 18%,
+    rgba(196,190,255,0.11) 40%,
+    rgba(120,70,210,0.14) 50%,
+    rgba(196,190,255,0.10) 60%,
+    rgba(139,127,255,0.05) 82%,
+    transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 50%, black 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 50%, black 35%, transparent 100%);
+  filter: blur(28px);
+  will-change: transform;
+}
+
+.cosmic-planet {
+  position: fixed;
+  top: -46px;
+  right: -40px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  will-change: transform;
+  animation: planetGlow 7s ease-in-out infinite;
+}
+@keyframes planetGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(139, 127, 255, 0.16)); }
+  50%      { filter: drop-shadow(0 0 26px rgba(139, 127, 255, 0.36)); }
+}
+
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-card, section, .visitor-footer {
+  background: rgba(17, 16, 25, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ===== Clean glowing cat silhouette (hero) — exact walking cat vector, soft rim glow ===== */
+.cat-constellation {
+  flex-shrink: 0;
+  width: 196px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity, filter;
+}
+.cat-constellation svg {
+  display: block;
+  overflow: visible;
+  animation: catFloat 6s ease-in-out infinite;
+}
+.cat-glow-layer {
+  filter: blur(4.5px) drop-shadow(0 0 10px rgba(139, 127, 255, 0.72));
+  opacity: 0.62;
+  animation: catGlowPulse 4.5s ease-in-out infinite;
+}
+.cat-glow-path {
+  fill: rgba(139, 127, 255, 0.22);
+  stroke: #9D92FF;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cat-silhouette {
+  fill: #0B0A13;
+  stroke: #D6D1FF;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@keyframes catGlowPulse {
+  0%, 100% { opacity: 0.42; }
+  50%      { opacity: 0.80; }
+}
+@keyframes catFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* ===== Subtle Matrix-style code rain backdrop ===== */
+#matrix-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* ===== Cat paw stamp on click ===== */
+.paw-stamp {
+  position: fixed;
+  z-index: 100;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  pointer-events: none;
+  animation: pawStamp 0.6s ease-out forwards;
+}
+.paw-stamp svg { display: block; }
+@keyframes pawStamp {
+  0%   { transform: rotate(var(--rot)) scale(0); opacity: 0; }
+  35%  { transform: rotate(var(--rot)) scale(1.1); opacity: 1; }
+  55%  { transform: rotate(var(--rot)) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+/* ===== Practice as vertical timeline ===== */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.4rem; position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 1px;
+  background: var(--border-hover);
+}
+.timeline .tl-node { position: relative; padding: 0 0 1.2rem; margin: 0; font-size: 0.94rem; }
+.timeline .tl-node:last-child { padding-bottom: 0; }
+.timeline .tl-node::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem + 1px);
+  top: 0.5rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid #5a5a6c;
+}
+.timeline .tl-highlight::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(139, 127, 255, 0.14);
+}
+.timeline p { margin: 0; }
+.tl-links { font-size: 0.9rem; color: var(--muted); }
+
+/* ===== Contact as large clickable icon cards ===== */
+.contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.contact-cards li { margin: 0; padding: 0; }
+.contact-cards li::before { content: none; }
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.contact-card:hover {
+  color: var(--text-strong);
+  border-color: rgba(139, 127, 255, 0.42);
+  border-bottom-color: rgba(139, 127, 255, 0.42);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.cc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-strong);
+}
+.contact-card:hover .cc-icon { color: var(--accent); }
+.cc-text { font: 500 0.8rem/1.35 var(--mono); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-constellation svg, .cat-glow-layer { animation: none; }
+  .cosmic-planet { animation: none; }
+}
+@media (max-width: 680px) {
+  .cat-constellation { width: 152px; height: 142px; }
+  .cat-constellation svg { width: 152px; height: 142px; }
+  .cosmic-planet { opacity: 0.55; transform: scale(0.7); transform-origin: top right; }
+  .contact-cards { grid-template-columns: 1fr; }
+  .cc-text { white-space: normal; overflow-wrap: anywhere; }
+}
+@media print {
+  .cosmic-nebula, .cosmic-band, .cosmic-planet, #starfield, #matrix-rain, .cat-constellation, .paw-stamp { display: none !important; }
+  .timeline::before, .timeline .tl-node::before, .cc-icon { display: none; }
+  .contact-card { border: 0; padding: 0; }
+}
+
 @page { size: A4; margin: 9mm; }
 @media print {
-  :root {
-    --bg: #fff; --sheet: #fff; --line: #bbb;
-    --text: #000; --muted: #111; --accent: #000;
-  }
+  :root { --bg: #fff; --surface: #fff; --border: #ccc; --text: #000; --text-strong: #000; --muted: #222; --accent: #000; }
   html, body { background: #fff; color: #000; }
-  body { font-size: 7.8pt; line-height: 1.25; }
-  main { max-width: none; margin: 0; padding: 0; border: 0; }
-  header { padding-bottom: 1.2mm; }
-  .header-badge, .htb-banner, .lang-btn, .visitor-footer { display: none; }
-  h1 { font-size: 13.5pt; margin: 0.5mm 0; }
-  .pre { font-size: 7pt; }
-  .tagline { font-size: 8pt; }
-  .cursor { display: none; }
-  section { grid-template-columns: 29mm 1fr; gap: 2.5mm; padding: 1.3mm 0; break-inside: avoid; border-bottom: 0.5pt solid #ccc; }
-  h2 { font-size: 7.6pt; font-weight: 700; }
-  p { margin: 0 0 0.8mm; }
-  li { font-size: 7.8pt; line-height: 1.22; margin-bottom: 0.6mm; padding-left: 2.5mm; }
-  .contact { font-size: 7.6pt; }
-  .contact li { margin-bottom: 0.4mm; }
-  a { color: #000; text-decoration: none; }
+  body::before, body::after, .scroll-cue, .header-badge, .htb-banner, .lang-btn, .visitor-footer, .cat-sig, .cursor { display: none !important; }
+  body { font-size: 8pt; line-height: 1.3; }
+  main { max-width: none; padding: 0; }
+  .hero-stage { min-height: auto; padding: 0 0 2mm; }
+  .hero-card, section { background: #fff; border: 0; box-shadow: none; padding: 0 0 2.5mm; backdrop-filter: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  a { color: #000; border-bottom: 0; }
 }
 </style>
 </head>
-<body>
+<body id="top">
+<div id="cosmic-nebula" class="cosmic-nebula" aria-hidden="true"></div>
+<div id="cosmic-band" class="cosmic-band" aria-hidden="true"></div>
+<canvas id="matrix-rain" aria-hidden="true"></canvas>
+<div id="cosmic-planet" class="cosmic-planet" aria-hidden="true">
+  <svg viewBox="0 0 360 360" width="360" height="360" fill="none">
+    <defs>
+      <radialGradient id="pBody" cx="32%" cy="30%" r="68%">
+        <stop offset="0%" stop-color="#A89CFF" stop-opacity="0.32"/>
+        <stop offset="46%" stop-color="#4C2E8F" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#0A0A0F" stop-opacity="0.05"/>
+      </radialGradient>
+      <linearGradient id="pBand1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#C4BEFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#C4BEFF" stop-opacity="0.20"/>
+        <stop offset="100%" stop-color="#C4BEFF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="180" cy="186" rx="180" ry="43" transform="rotate(-18 180 186)" stroke="#8B7FFF" stroke-opacity="0.28" stroke-width="1.4"/>
+    <ellipse cx="180" cy="186" rx="164" ry="38" transform="rotate(-18 180 186)" stroke="#C4BEFF" stroke-opacity="0.16" stroke-width="1"/>
+    <circle cx="180" cy="180" r="96" fill="url(#pBody)" stroke="#8B7FFF" stroke-opacity="0.24" stroke-width="1.2"/>
+    <path d="M90 150 A96 96 0 0 0 270 150" stroke="url(#pBand1)" stroke-width="11" fill="none" transform="rotate(-6 180 180)"/>
+    <path d="M94 210 A96 96 0 0 0 266 210" stroke="url(#pBand1)" stroke-width="8" fill="none" transform="rotate(4 180 180)"/>
+    <path d="M110 118 A96 96 0 0 1 246 114" stroke="#E4E0FF" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+    <ellipse cx="180" cy="186" rx="180" ry="43" transform="rotate(-18 180 186)" stroke="#8B7FFF" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="2 6"/>
+  </svg>
+</div>
+<canvas id="starfield" aria-hidden="true"></canvas>
 <input type="checkbox" id="lang-toggle" aria-label="Toggle language">
+<input type="checkbox" id="cat-egg" class="sr" aria-hidden="true" tabindex="-1">
+
 <main>
-  <header>
-    <div class="header-top">
-      <div class="header-left">
+  <header class="hero-stage">
+    <div class="hero-card">
+      <div class="hero-top-bar">
         <p class="pre" aria-hidden="true">$ whoami</p>
-        <h1>~/damnz</h1>
-        <p class="tagline">
-          <span class="es"><strong>DAMNZ</strong> · Operador Purple Team · Defensivo / Ofensivo</span>
-          <span class="en"><strong>DAMNZ</strong> · Purple Team Operator · Defensive / Offensive</span>
-          <span class="cursor" aria-hidden="true"></span>
-        </p>
+        <div class="header-right">
+          <label for="lang-toggle" class="lang-btn" title="Cambiar idioma / Switch language" tabindex="0">
+            <span class="opt-es active">ES</span>/<span class="opt-en">EN</span>
+          </label>
+          <div class="header-badge">
+            <a href="https://app.hackthebox.com/users/3419151" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" title="Perfil oficial en Hack The Box">
+              <img src="https://www.hackthebox.com/badge/image/3419151" alt="Hack The Box official profile badge — Damnz (Elite Hacker)" width="200" height="48">
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="header-right">
-        <label for="lang-toggle" class="lang-btn" title="Cambiar idioma / Switch language" tabindex="0">
-          <span class="opt-es active">ES</span>/<span class="opt-en">EN</span>
-        </label>
-        <div class="header-badge">
-          <a href="https://app.hackthebox.com/users/3419151" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" title="Perfil oficial en Hack The Box">
-            <img src="https://www.hackthebox.com/badge/image/3419151" alt="Hack The Box Badge - Damnz" width="200" height="48">
-          </a>
+
+      <div class="header-top">
+        <div class="header-left">
+          <h1>~/damnz</h1>
+          <p class="tagline">
+            <span class="es"><strong>DAMNZ</strong> · Operador Purple Team · Defensivo / Ofensivo</span>
+            <span class="en"><strong>DAMNZ</strong> · Purple Team Operator · Defensive / Offensive</span>
+            <span class="cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+        <div id="cat-constellation" class="cat-constellation" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="196" height="184" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="catHalo" cx="50%" cy="54%" r="54%">
+                <stop offset="0%" stop-color="#8B7FFF" stop-opacity="0.26"/>
+                <stop offset="68%" stop-color="#8B7FFF" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#0A0A0F" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="32" cy="34" rx="34" ry="30" fill="url(#catHalo)"/>
+            <!-- Soft blurred glow duplicate, behind -->
+            <g class="cat-glow-layer">
+              <g transform="translate(0,64) scale(0.1,-0.1)">
+                <path class="cat-glow-path" vector-effect="non-scaling-stroke" d="M110 592 c0 -13 -7 -37 -17 -55 -22 -44 -21 -107 4 -148 19 -31 20 -39 9 -92 -8 -40 -20 -65 -39 -83 -15 -13 -27 -34 -27 -45 0 -11 -4 -29 -10 -39 -13 -24 -3 -50 20 -50 14 0 17 8 16 38 -1 33 3 39 34 54 34 17 35 17 42 -3 17 -44 49 -79 74 -79 13 0 24 5 24 10 0 6 -6 10 -14 10 -8 0 -22 10 -30 22 -15 21 -14 24 21 56 32 28 45 34 95 36 l58 3 0 -51 c0 -70 9 -96 31 -96 20 0 26 15 10 24 -10 7 5 96 18 109 18 18 38 -2 61 -60 28 -71 37 -83 61 -83 24 0 24 5 1 28 -31 31 -35 103 -9 180 17 52 28 70 50 80 43 21 30 66 -25 85 -2 22 -3 44 -6 59 -10 -12 -19 -28 -26 -40 -6 14 -13 26 -20 34 -14 -18 -23 -42 -27 -66 -10 -48 -29 -58 -86 -49 -27 4 -93 8 -148 9 -107 0 -116 3 -134 37 -15 30 -14 60 6 111 15 40 15 44 0 60 -16 15 -17 15 -17 -6z"/>
+              </g>
+            </g>
+            <!-- Crisp solid silhouette on top -->
+            <g transform="translate(0,64) scale(0.1,-0.1)">
+              <path class="cat-silhouette" vector-effect="non-scaling-stroke" d="M110 592 c0 -13 -7 -37 -17 -55 -22 -44 -21 -107 4 -148 19 -31 20 -39 9 -92 -8 -40 -20 -65 -39 -83 -15 -13 -27 -34 -27 -45 0 -11 -4 -29 -10 -39 -13 -24 -3 -50 20 -50 14 0 17 8 16 38 -1 33 3 39 34 54 34 17 35 17 42 -3 17 -44 49 -79 74 -79 13 0 24 5 24 10 0 6 -6 10 -14 10 -8 0 -22 10 -30 22 -15 21 -14 24 21 56 32 28 45 34 95 36 l58 3 0 -51 c0 -70 9 -96 31 -96 20 0 26 15 10 24 -10 7 5 96 18 109 18 18 38 -2 61 -60 28 -71 37 -83 61 -83 24 0 24 5 1 28 -31 31 -35 103 -9 180 17 52 28 70 50 80 43 21 30 66 -25 85 -2 22 -3 44 -6 59 -10 -12 -19 -28 -26 -40 -6 14 -13 26 -20 34 -14 -18 -23 -42 -27 -66 -10 -48 -29 -58 -86 -49 -27 4 -93 8 -148 9 -107 0 -116 3 -134 37 -15 30 -14 60 6 111 15 40 15 44 0 60 -16 15 -17 15 -17 -6z"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Métricas de Hack The Box en tipografía limpia alineada -->
+      <div class="htb-banner" aria-label="Métricas de Hack The Box">
+        <div class="htb-stat">
+          <span class="htb-label es">Rango Global</span>
+          <span class="htb-label en">Global Rank</span>
+          <span class="htb-value"><span class="green">Elite Hacker</span> <span style="font-size: 0.8rem; font-weight: normal; color: var(--muted);">#82</span></span>
+          <span class="htb-sub es">Nivel 81 · Prodigy</span>
+          <span class="htb-sub en">Level 81 · Prodigy</span>
+        </div>
+        <div class="htb-stat">
+          <span class="htb-label">Season 12</span>
+          <span class="htb-value"><span class="ruby">Ruby Tier</span> <span style="font-size: 0.8rem; font-weight: normal; color: var(--muted);">#1812</span></span>
+          <span class="htb-sub">320 pts · 8/18 flags</span>
+        </div>
+        <div class="htb-stat">
+          <span class="htb-label">Challenges</span>
+          <span class="htb-value"><span class="cyan">186 Challenges</span></span>
+          <span class="htb-sub">1738 pts · HTB</span>
+        </div>
+        <div class="htb-stat">
+          <span class="htb-label es">Ranking Nacional</span>
+          <span class="htb-label en">National Rank</span>
+          <span class="htb-value"><a href="https://app.hackthebox.com/rankings/country/CL" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" style="color: inherit; text-decoration: none;"><span class="green">Top 2 · Chile</span></a></span>
+          <span class="htb-sub">#2 · HTB (CL) ↗</span>
         </div>
       </div>
     </div>
 
-    <!-- Banner superior integrado de Hack The Box -->
-    <div class="htb-banner" aria-label="Métricas de Hack The Box">
-      <div class="htb-stat">
-        <span class="htb-label es">Rango Global</span>
-        <span class="htb-label en">Global Rank</span>
-        <span class="htb-value"><span class="green">Elite Hacker</span> <span style="font-size: 0.8rem; font-weight: normal; color: var(--muted);">#82</span></span>
-        <span class="htb-sub es">Nivel 81 · Prodigy</span>
-        <span class="htb-sub en">Level 81 · Prodigy</span>
-      </div>
-      <div class="htb-stat">
-        <span class="htb-label">Season 12</span>
-        <span class="htb-value"><span class="ruby">Ruby Tier</span> <span style="font-size: 0.8rem; font-weight: normal; color: var(--muted);">#1812</span></span>
-        <span class="htb-sub">320 pts · 8/18 flags</span>
-      </div>
-      <div class="htb-stat">
-        <span class="htb-label">Challenges</span>
-        <span class="htb-value"><span class="cyan">186 Challenges</span></span>
-        <span class="htb-sub">1738 pts · HTB</span>
-      </div>
-      <div class="htb-stat">
-        <span class="htb-label es">Ranking Nacional</span>
-        <span class="htb-label en">National Rank</span>
-        <span class="htb-value"><a href="https://app.hackthebox.com/rankings/country/CL" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" style="color: inherit; text-decoration: none;"><span class="green">Top 2 · Chile</span></a></span>
-        <span class="htb-sub">#2 · HTB (CL) ↗</span>
-      </div>
-    </div>
+    <a href="#cv-sections" class="scroll-cue" aria-label="Bajar al contenido">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </header>
 
-  <section aria-labelledby="h-perfil">
-    <h2 id="h-perfil"><span aria-hidden="true"><span class="ps">$</span> whoami</span><span class="sr">Perfil / Profile</span></h2>
-    <div>
-      <p class="es">Operador Purple Team (defensivo y ofensivo) y desarrollador de software enfocado en seguridad de sistemas, forense digital, agentes de IA y computación de bajo nivel. Practico explotación y defensa en Active Directory, entornos Linux, aplicaciones web e investigaciones forenses (HTB Sherlocks) en Hack The Box, mientras construyo mis propios sistemas: servidores de protocolo de contexto (MCP), flujos multiagente autónomos, arquitecturas concurrentes y firmware bare-metal para microcontroladores.</p>
-      <p class="en">Purple Team operator (defensive &amp; offensive) and software engineer focused on systems security, digital forensics, AI agents, and low-level computing. I practice exploitation and defense across Active Directory, Linux environments, web applications, and DFIR investigations (HTB Sherlocks) on Hack The Box, while engineering custom infrastructure: Model Context Protocol (MCP) servers, autonomous multi-agent pipelines, concurrent architectures, and bare-metal firmware for microcontrollers.</p>
-    </div>
-  </section>
+  <div id="cv-sections" class="cv-flow">
+    <section aria-labelledby="h-perfil" data-reveal>
+      <h2 id="h-perfil"><span aria-hidden="true"><span class="ps">$</span> whoami</span><span class="sr">Perfil / Profile</span></h2>
+      <div>
+        <p class="es">Operador Purple Team (defensivo y ofensivo) y desarrollador de software enfocado en seguridad de sistemas, forense digital, agentes de IA y computación de bajo nivel. Practico explotación y defensa en Active Directory, entornos Linux, aplicaciones web e investigaciones forenses (HTB Sherlocks) en Hack The Box, mientras construyo mis propios sistemas: servidores de protocolo de contexto (MCP), flujos multiagente autónomos, arquitecturas concurrentes y firmware bare-metal para microcontroladores.</p>
+        <p class="en">Purple Team operator (defensive &amp; offensive) and software engineer focused on systems security, digital forensics, AI agents, and low-level computing. I practice exploitation and defense across Active Directory, Linux environments, web applications, and DFIR investigations (HTB Sherlocks) on Hack The Box, while engineering custom infrastructure: Model Context Protocol (MCP) servers, autonomous multi-agent pipelines, concurrent architectures, and bare-metal firmware for microcontrollers.</p>
+      </div>
+    </section>
 
-  <section aria-labelledby="h-habilidades">
-    <h2 id="h-habilidades">
-      <span class="es" aria-hidden="true"><span class="ps">$</span> cat habilidades.txt</span>
-      <span class="en" aria-hidden="true"><span class="ps">$</span> cat skills.txt</span>
-      <span class="sr">Lo que sé hacer / Skills</span>
-    </h2>
-    <div>
-      <!-- Skills en Español -->
-      <ul class="es">
-        <li><strong>Explotación y Active Directory:</strong> vectores sobre infraestructuras Windows/AD: abuso de listas de control de acceso (ACLs, AddSelf, GenericWrite), explotación de servicios de certificados (AD CS), movimiento lateral vía DCOM, ataques a protocolos de resolución local (envenenamiento LLMNR/NBT-NS) y relay NTLM entre protocolos de red.</li>
-        <li><strong>Seguridad en Linux y contenedores:</strong> escalada de privilegios local abusando de configuraciones de sudo/GTFOBins, binarios SUID/SGID, Linux capabilities, tareas programadas (cron y path/timers de systemd); y técnicas de escape de contenedores mediante vectores de bind mounts mal configurados.</li>
-        <li><strong>Seguridad en aplicaciones web:</strong> descubrimiento y explotación de vectores críticos: falsificación de peticiones del lado del servidor (SSRF), inyección de plantillas (SSTI) hasta ejecución remota de código (RCE), inyecciones SQL apiladas y ciegas, entidades externas XML (XXE in-band) y session poisoning.</li>
-        <li><strong>Seguridad en agentes de IA:</strong> modelado de amenazas sobre sistemas agénticos: inyección indirecta de prompts mediante envenenamiento de RAG, evasión de filtros heurísticos y jailbreak, manipulación del flujo de razonamiento y abuso de ejecución de herramientas (tool calling) hacia servicios internos.</li>
-        <li><strong>Ingeniería de agentes de IA y MCP:</strong> desarrollo de servidores propios bajo la especificación Model Context Protocol (MCP) en Python; orquestación de sistemas multiagente con delegación estricta de roles (architect, coder, reviewer) y pipelines de ejecución autónoma coordinada.</li>
-        <li><strong>Automatización de navegadores y evasión anti-bot:</strong> control programático de motores web vía Chrome DevTools Protocol (CDP); neutralización de huellas digitales en runtime (canvas, WebGL vendor, navigator.webdriver), distribución normal de jitter en pulsaciones y curvas de Bézier para emulación orgánica de puntero.</li>
-        <li><strong>Concurrencia y sistemas distribuidos:</strong> diseño de arquitecturas de workers multi-hilo con colas de tareas asíncronas globales, aislamiento de sesiones y cookies por hilo, gestión de rate limits con backoff exponencial y telemetría de eventos en tiempo real.</li>
-        <li><strong>Microcontroladores y firmware embebido:</strong> desarrollo en C/C++ para microcontroladores; arquitecturas de firmware no bloqueante basadas en máquinas de estados y temporizadores milimétricos, comunicación full-duplex vía WebSockets y gestión eficiente de modos de ultra bajo consumo (deep sleep).</li>
-        <li><strong>Radiofrecuencia y antenas:</strong> alineación y cálculo de reflectores y alimentadores en microondas (bandas Ku y C), modulación y enlaces de telemetría digital en 2.4 GHz, y análisis de señales por radio definida por software (SDR).</li>
-        <li><strong>Computación gráfica y renderizado por software:</strong> álgebra lineal aplicada a proyecciones 3D en perspectiva, matrices de transformación 4x4, descarte de caras ocultas (backface culling) y algoritmos de rasterizado de aristas en bucles de renderizado a tiempo real en C y SDL2.</li>
-        <li><strong>Defensa, hardening y auditoría de red:</strong> análisis de superficie de ataque en sockets locales (confinamiento de interfaces 0.0.0.0 a loopback), mitigación de protocolos legados, auditoría de firmware de red doméstica y monitoreo asistido por IA con alertas externas.</li>
-      </ul>
+    <section aria-labelledby="h-habilidades" data-reveal>
+      <h2 id="h-habilidades">
+        <span class="es" aria-hidden="true"><span class="ps">$</span> cat habilidades.txt</span>
+        <span class="en" aria-hidden="true"><span class="ps">$</span> cat skills.txt</span>
+        <span class="sr">Lo que sé hacer / Skills</span>
+      </h2>
+      <div>
+        <!-- Skills en Español -->
+        <ul class="es">
+          <li><strong>Explotación y Active Directory:</strong> vectores sobre infraestructuras Windows/AD: abuso de listas de control de acceso (ACLs, AddSelf, GenericWrite), explotación de servicios de certificados (AD CS), movimiento lateral vía DCOM, ataques a protocolos de resolución local (envenenamiento LLMNR/NBT-NS) y relay NTLM entre protocolos de red.</li>
+          <li><strong>Seguridad en Linux y contenedores:</strong> escalada de privilegios local abusando de configuraciones de sudo/GTFOBins, binarios SUID/SGID, Linux capabilities, tareas programadas (cron y path/timers de systemd); y técnicas de escape de contenedores mediante vectores de bind mounts mal configurados.</li>
+          <li><strong>Seguridad en aplicaciones web:</strong> descubrimiento y explotación de vectores críticos: falsificación de peticiones del lado del servidor (SSRF), inyección de plantillas (SSTI) hasta ejecución remota de código (RCE), inyecciones SQL apiladas y ciegas, entidades externas XML (XXE in-band) y session poisoning.</li>
+          <li><strong>Seguridad en agentes de IA:</strong> modelado de amenazas sobre sistemas agénticos: inyección indirecta de prompts mediante envenenamiento de RAG, evasión de filtros heurísticos y jailbreak, manipulación del flujo de razonamiento y abuso de ejecución de herramientas (tool calling) hacia servicios internos.</li>
+          <li><strong>Ingeniería de agentes de IA y MCP:</strong> desarrollo de servidores propios bajo la especificación Model Context Protocol (MCP) en Python; orquestación de sistemas multiagente con delegación estricta de roles (architect, coder, reviewer) y pipelines de ejecución autónoma coordinada.</li>
+          <li><strong>Automatización de navegadores y evasión anti-bot:</strong> control programático de motores web vía Chrome DevTools Protocol (CDP); neutralización de huellas digitales en runtime (canvas, WebGL vendor, navigator.webdriver), distribución normal de jitter en pulsaciones y curvas de Bézier para emulación orgánica de puntero.</li>
+          <li><strong>Concurrencia y sistemas distribuidos:</strong> diseño de arquitecturas de workers multi-hilo con colas de tareas asíncronas globales, aislamiento de sesiones y cookies por hilo, gestión de rate limits con backoff exponencial y telemetría de eventos en tiempo real.</li>
+          <li><strong>Microcontroladores y firmware embebido:</strong> desarrollo en C/C++ para microcontroladores; arquitecturas de firmware no bloqueante basadas en máquinas de estados y temporizadores milimétricos, comunicación full-duplex vía WebSockets y gestión eficiente de modos de ultra bajo consumo (deep sleep).</li>
+          <li><strong>Radiofrecuencia y antenas:</strong> alineación y cálculo de reflectores y alimentadores en microondas (bandas Ku y C), modulación y enlaces de telemetría digital en 2.4 GHz, y análisis de señales por radio definida por software (SDR).</li>
+          <li><strong>Computación gráfica y renderizado por software:</strong> álgebra lineal aplicada a proyecciones 3D en perspectiva, matrices de transformación 4x4, descarte de caras ocultas (backface culling) y algoritmos de rasterizado de aristas en bucles de renderizado a tiempo real en C y SDL2.</li>
+          <li><strong>Defensa, hardening y auditoría de red:</strong> análisis de superficie de ataque en sockets locales (confinamiento de interfaces 0.0.0.0 a loopback), mitigación de protocolos legados, auditoría de firmware de red doméstica y monitoreo asistido por IA con alertas externas.</li>
+        </ul>
 
-      <!-- Skills en Inglés -->
-      <ul class="en">
-        <li><strong>Exploitation & Active Directory:</strong> attack vectors on Windows/AD environments: Access Control List abuse (ACLs, AddSelf, GenericWrite), Active Directory Certificate Services (AD CS) exploitation, lateral movement via DCOM, local name resolution poisoning (LLMNR/NBT-NS), and cross-protocol NTLM relaying.</li>
-        <li><strong>Linux & Container Security:</strong> local privilege escalation exploiting sudo/GTFOBins misconfigurations, SUID/SGID binaries, Linux capabilities, scheduled tasks (cron and systemd path/timer units); and container breakouts via misconfigured bind mounts.</li>
-        <li><strong>Web Application Security:</strong> discovery and chained exploitation of critical attack surfaces: Server-Side Request Forgery (SSRF), Server-Side Template Injection (SSTI) to Remote Code Execution (RCE), stacked and blind SQL injections, in-band XML External Entities (XXE), and session poisoning.</li>
-        <li><strong>AI Agent Security:</strong> threat modeling of agentic architectures: indirect prompt injection via RAG poisoning, heuristic filter evasion & jailbreaking, reasoning flow manipulation, and tool-calling abuse targeting internal services.</li>
-        <li><strong>AI Agent Engineering & MCP:</strong> building custom servers adhering to the Model Context Protocol (MCP) in Python; multi-agent orchestration with strict role segregation (architect, coder, reviewer), and autonomous execution pipelines.</li>
-        <li><strong>Browser Automation & Anti-Bot Evasion:</strong> programmatic engine control via Chrome DevTools Protocol (CDP); runtime fingerprint spoofing (canvas micro-noise, WebGL vendor, navigator.webdriver), keystroke Gaussian jitter, and cubic Bézier curves for human-like pointer interactions.</li>
-        <li><strong>Concurrency & Distributed Systems:</strong> architecting multi-threaded worker pools with global async task queues, per-thread session/cookie isolation, exponential backoff rate-limit handling, and real-time event telemetry.</li>
-        <li><strong>Microcontrollers & Embedded Firmware:</strong> bare-metal C/C++ firmware development; non-blocking state machine architectures with millisecond timers, full-duplex WebSocket communication, and low-power deep sleep management.</li>
-        <li><strong>Radio Frequency & Antennas:</strong> alignment and feedhorn calculation for microwave parabolic dishes (Ku and C bands), 2.4 GHz digital telemetry links, and signal analysis with Software-Defined Radio (SDR).</li>
-        <li><strong>Computer Graphics & Software Rendering:</strong> linear algebra applied to 3D perspective projections, 4x4 transformation matrices, backface culling, and Bresenham edge rasterization in real-time render loops written in C and SDL2.</li>
-        <li><strong>Defense, Hardening & Network Auditing:</strong> local socket attack surface reduction (restricting 0.0.0.0 listeners to loopback), legacy protocol mitigation, residential router firmware auditing, and AI-assisted host monitoring with automated alerting.</li>
-      </ul>
-    </div>
-  </section>
+        <!-- Skills en Inglés -->
+        <ul class="en">
+          <li><strong>Exploitation & Active Directory:</strong> attack vectors on Windows/AD environments: Access Control List abuse (ACLs, AddSelf, GenericWrite), Active Directory Certificate Services (AD CS) exploitation, lateral movement via DCOM, local name resolution poisoning (LLMNR/NBT-NS), and cross-protocol NTLM relaying.</li>
+          <li><strong>Linux & Container Security:</strong> local privilege escalation exploiting sudo/GTFOBins misconfigurations, SUID/SGID binaries, Linux capabilities, scheduled tasks (cron and systemd path/timer units); and container breakouts via misconfigured bind mounts.</li>
+          <li><strong>Web Application Security:</strong> discovery and chained exploitation of critical attack surfaces: Server-Side Request Forgery (SSRF), Server-Side Template Injection (SSTI) to Remote Code Execution (RCE), stacked and blind SQL injections, in-band XML External Entities (XXE), and session poisoning.</li>
+          <li><strong>AI Agent Security:</strong> threat modeling of agentic architectures: indirect prompt injection via RAG poisoning, heuristic filter evasion & jailbreaking, reasoning flow manipulation, and tool-calling abuse targeting internal services.</li>
+          <li><strong>AI Agent Engineering & MCP:</strong> building custom servers adhering to the Model Context Protocol (MCP) in Python; multi-agent orchestration with strict role segregation (architect, coder, reviewer), and autonomous execution pipelines.</li>
+          <li><strong>Browser Automation & Anti-Bot Evasion:</strong> programmatic engine control via Chrome DevTools Protocol (CDP); runtime fingerprint spoofing (canvas micro-noise, WebGL vendor, navigator.webdriver), keystroke Gaussian jitter, and cubic Bézier curves for human-like pointer interactions.</li>
+          <li><strong>Concurrency & Distributed Systems:</strong> architecting multi-threaded worker pools with global async task queues, per-thread session/cookie isolation, exponential backoff rate-limit handling, and real-time event telemetry.</li>
+          <li><strong>Microcontrollers & Embedded Firmware:</strong> bare-metal C/C++ firmware development; non-blocking state machine architectures with millisecond timers, full-duplex WebSocket communication, and low-power deep sleep management.</li>
+          <li><strong>Radio Frequency & Antennas:</strong> alignment and feedhorn calculation for microwave parabolic dishes (Ku and C bands), 2.4 GHz digital telemetry links, and signal analysis with Software-Defined Radio (SDR).</li>
+          <li><strong>Computer Graphics & Software Rendering:</strong> linear algebra applied to 3D perspective projections, 4x4 transformation matrices, backface culling, and Bresenham edge rasterization in real-time render loops written in C and SDL2.</li>
+          <li><strong>Defense, Hardening & Network Auditing:</strong> local socket attack surface reduction (restricting 0.0.0.0 listeners to loopback), legacy protocol mitigation, residential router firmware auditing, and AI-assisted host monitoring with automated alerting.</li>
+        </ul>
+      </div>
+    </section>
 
-  <section aria-labelledby="h-practica">
-    <h2 id="h-practica">
-      <span class="es" aria-hidden="true"><span class="ps">$</span> ls practica/</span>
-      <span class="en" aria-hidden="true"><span class="ps">$</span> ls practice/</span>
-      <span class="sr">Práctica / Practice</span>
-    </h2>
-    <div>
-      <p class="es">Hack The Box (Machines &amp; Sherlocks): práctica continua en entornos de red, correlación ataque↔defensa y análisis forense. Último Sherlock documentado: <strong>dOOMs Day</strong> (2026-11-12) — reconstrucción forense de logs y tráfico PCAP sobre cadena <code>CVE-2026-109618</code> / <code>CVE-2026-109619</code> en Apache/PHP.</p>
-      <p class="en">Hack The Box (Machines &amp; Sherlocks): continuous practice across enterprise networks, attack↔defense correlation, and DFIR analysis. Latest documented Sherlock: <strong>dOOMs Day</strong> (2026-11-12) — forensic log and PCAP reconstruction of the <code>CVE-2026-109618</code> / <code>CVE-2026-109619</code> Apache/PHP chain.</p>
-      <p style="margin-top: 0.4rem; font-size: 0.88rem;">
-        <span class="es">Writeups y casos verificados:</span>
-        <span class="en">Writeups &amp; verified profiles:</span>
-        <a href="https://github.com/damnz-dev/sherlocks-writeups" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">sherlocks-writeups</a> ·
-        <a href="https://github.com/damnz-dev/writeups" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">machines writeups</a> ·
-        <a href="https://app.hackthebox.com/users/3419151" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">app.hackthebox.com/users/Damnz</a>
-      </p>
-    </div>
-  </section>
+    <section aria-labelledby="h-practica" data-reveal>
+      <h2 id="h-practica">
+        <span class="es" aria-hidden="true"><span class="ps">$</span> ls practica/</span>
+        <span class="en" aria-hidden="true"><span class="ps">$</span> ls practice/</span>
+        <span class="sr">Práctica / Practice</span>
+      </h2>
+      <div>
+        <ol class="timeline">
+          <li class="tl-node">
+            <p class="es">Hack The Box (Machines &amp; Sherlocks): práctica continua en entornos de red, correlación ataque↔defensa y análisis forense.</p>
+            <p class="en">Hack The Box (Machines &amp; Sherlocks): continuous practice across enterprise networks, attack↔defense correlation, and DFIR analysis.</p>
+          </li>
+          <li class="tl-node tl-highlight">
+            <p class="es">Último Sherlock documentado: <strong>dOOMs Day</strong> (2026-11-12) — reconstrucción forense de logs y tráfico PCAP sobre cadena <code>CVE-2026-109618</code> / <code>CVE-2026-109619</code> en Apache/PHP.</p>
+            <p class="en">Latest documented Sherlock: <strong>dOOMs Day</strong> (2026-11-12) — forensic log and PCAP reconstruction of the <code>CVE-2026-109618</code> / <code>CVE-2026-109619</code> Apache/PHP chain.</p>
+          </li>
+          <li class="tl-node">
+            <p class="tl-links">
+          <span class="es">Writeups y casos verificados:</span>
+          <span class="en">Writeups &amp; verified profiles:</span>
+          <a href="https://github.com/damnz-dev/sherlocks-writeups" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">sherlocks-writeups</a> ·
+          <a href="https://github.com/damnz-dev/writeups" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">machines writeups</a> ·
+          <a href="https://app.hackthebox.com/users/3419151" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">app.hackthebox.com/users/Damnz</a>
+        </p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-  <section aria-labelledby="h-formacion">
-    <h2 id="h-formacion">
-      <span class="es" aria-hidden="true"><span class="ps">$</span> cat formacion.txt</span>
-      <span class="en" aria-hidden="true"><span class="ps">$</span> cat education.txt</span>
-      <span class="sr">Formación / Education</span>
-    </h2>
-    <div>
-      <p class="es">Estudiante universitario.</p>
-      <p class="en">University student.</p>
-    </div>
-  </section>
+    <section aria-labelledby="h-formacion" data-reveal>
+      <h2 id="h-formacion">
+        <span class="es" aria-hidden="true"><span class="ps">$</span> cat formacion.txt</span>
+        <span class="en" aria-hidden="true"><span class="ps">$</span> cat education.txt</span>
+        <span class="sr">Formación / Education</span>
+      </h2>
+      <div>
+        <p class="es">Estudiante universitario.</p>
+        <p class="en">University student.</p>
+      </div>
+    </section>
 
-  <section aria-labelledby="h-contacto">
-    <h2 id="h-contacto">
-      <span class="es" aria-hidden="true"><span class="ps">$</span> cat contacto</span>
-      <span class="en" aria-hidden="true"><span class="ps">$</span> cat contact</span>
-      <span class="sr">Contacto / Contact</span>
-    </h2>
-    <div>
-      <ul class="contact">
-        <li><a href="https://github.com/damnz-dev" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">github.com/damnz-dev</a></li>
-        <li><a href="https://app.hackthebox.com/users/3419151" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">app.hackthebox.com/users/Damnz</a></li>
-      </ul>
-    </div>
-  </section>
+    <section aria-labelledby="h-contacto" data-reveal>
+      <h2 id="h-contacto">
+        <span class="es" aria-hidden="true"><span class="ps">$</span> cat contacto</span>
+        <span class="en" aria-hidden="true"><span class="ps">$</span> cat contact</span>
+        <span class="sr">Contacto / Contact</span>
+      </h2>
+      <div>
+        <ul class="contact-cards">
+          <li><a class="contact-card" href="https://github.com/damnz-dev" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer"><span class="cc-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span><span class="cc-text">github.com/damnz-dev</span></a></li>
+          <li><a class="contact-card" href="https://app.hackthebox.com/users/3419151" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer"><span class="cc-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span class="cc-text">app.hackthebox.com/users/Damnz</span></a></li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="visitor-footer" aria-label="Contador de visitantes">
-    <span><span class="ps">$</span> <span class="es">tail -n 1 visitas.log</span><span class="en">tail -n 1 visits.log</span></span>
-    <img src="https://hits.sh/damnz-dev.github.io.svg?style=flat-square&amp;label=VISITS&amp;color=5eead4&amp;labelColor=090d12" alt="Visitor counter" height="20" referrerpolicy="no-referrer">
-  </footer>
+    <footer class="visitor-footer" aria-label="Contador de visitantes">
+      <span><span class="ps">$</span> <span class="es">tail -n 1 visitas.log</span><span class="en">tail -n 1 visits.log</span></span>
+      <span class="footer-right">
+        <label for="cat-egg" class="cat-sig" aria-hidden="true" title="cosmic cat mode"></label>
+        <img src="https://hits.sh/damnz-dev.github.io.svg?style=flat-square&amp;label=VISITS&amp;color=8B7FFF&amp;labelColor=13131A" alt="Contador de visitas de DAMNZ (damnz-dev.github.io)" height="20" referrerpolicy="no-referrer">
+      </span>
+    </footer>
+  </div>
 </main>
+<script src="./app.js" defer></script>
 </body>
 </html>
